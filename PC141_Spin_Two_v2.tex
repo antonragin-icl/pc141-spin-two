@@ -1,0 +1,622 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=14pt,a4paper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,hyperref}
+\definecolor{navy}{RGB}{20,63,97}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ pdftitle={The sharp spin-two threshold criterion}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\vv}[1]{\left\lVert #1\right\rVert}
+\newcommand{\bq}{\vec{q}}
+\newcommand{\bp}{\vec{p}}
+\newcommand{\bx}{\vec{x}}
+\newcommand{\bk}{\vec{k}}
+\newcommand{\Vac}{\Omega}
+\newcommand{\Cone}{\overline V_+}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\eref}[1]{\textup{(\ref{#1})}}
+
+\newcommand{\Om}{\Omega}
+\newcommand{\sig}{\Sigma}
+\newcommand{\dx}{\,d}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}PHYSICS COMMONS\quad / \quad PC-141}
+\fancyhead[R]{\small\color{navy}SPIN-TWO THRESHOLD}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{navy}\small\bfseries PHYSICS COMMONS\quad / \quad PC-141\qquad
+CONTINUUM THEORY}\hfill {\small 22 December 2026}
+\par\medskip\hrule\bigskip
+{\color{navy}\LARGE\bfseries The sharp spin-two threshold criterion\par}
+\medskip
+{\large A proposed proof of Conjecture 3 in submission \#693\par}
+\medskip
+\noindent Anton Ragin\quad$\cdot$\quad Department of Physics, Imperial College London\par
+\bigskip
+\noindent\textbf{Abstract.}
+In the Wightman setting of Hollenbeck, a spin-two stress threshold
+$M>0$ forces the spectrum of the Hamiltonian to avoid $(0,M/2)$.
+We show that an insertion of a local field with vacuum mass at least
+$M$ requires the two adjacent spectral momenta to satisfy
+$\sqrt{p_L^2}+\sqrt{p_R^2}\ge M$. Applied to the trace-adjusted curl
+of the stress tensor, this restricts the Euclidean Ward moment and
+gives the conjectured optimal factor $1/2$. A compactly supported
+flux calculation avoids decay estimates on the scalar part of the
+stress tensor. No positive Yang--Mills threshold is proved.
+
+\paragraph{Scope and attribution.}
+This partial result for PC-141 builds on Jacob Hollenbeck's
+\cite{H} spin selection, Euclidean argument and free-field example.
+The analytic discs and commutator method come from the author's
+AI-assisted working notes of 14 December 2026 on analytic discs
+and Wilson shear. Here a choice of Lorentz frame gives an invariant
+support estimate. The application needs only the Euclidean identity
+in \cite{H}, with no additional local charge or scattering hypothesis.
+The draft and its checks were developed with substantial AI assistance
+(OpenAI Codex) and await independent review.
+
+\section{The criterion and its Euclidean input}
+
+Use the hypotheses (W1), (W2), (T1), (T2) and $(\Delta_2)$ of \cite{H},
+writing $M$ for the positive lower bound $\Delta_2$. Specifically take
+a bosonic Wightman theory in four dimensions with finitely many
+Hermitian tensor fields, a unique translation-invariant vacuum line,
+and a conserved symmetric local tensor $T_{\mu\nu}$ among the fields.
+Use signature $(+---)$, $U(x)=e^{iP\cdot x}$,
+$H=P^0$, and an inner product linear in the second argument. The
+timelike spin-two part of the two-point spectral measure of $T$ is
+zero on $0<p^2<M^2$. The scalar and null parts are unrestricted.
+
+For a real test word $F$ supported compactly at strictly ordered positive
+Euclidean times, let $\psi_F$ denote its reconstructed vector.
+Use the standard Wightman-to-Euclidean continuation at separated
+points as in (I1)--(I2) of \cite{H}. The complex span of these
+vectors is dense. Write $F_+$ for the word translated forward by
+$s/2$ and $F_-$ for its reflected adjoint, including reflection of
+tensor indices as in review \cite{R}. A superscript $c$ subtracts
+the vacuum contribution. Write
+\[
+ f_{A,s}(y)=S(F_-^c,A(y),F_+^c),\qquad
+ Q_F(s)=\langle\psi_F^c,H e^{-sH}\psi_F^c\rangle .
+\]
+The assumed identity is, for a fixed $\kappa\ne0$, $s>2$ and every
+smooth compact cutoff equal to one near $F_+$ and zero near $F_-$,
+\begin{equation}\label{eq:ward}
+ Q_F(s)=\kappa\sum_{\mu=0}^3\int
+             (\partial_\mu\chi)(y)\, f_{T_{\mu0},s}(y)\,d^4y .
+\end{equation}
+
+\begin{theorem}\label{main}
+Under these hypotheses $\spec(H)\cap(0,M/2)=\varnothing$.
+The factor $1/2$ is optimal in this class of theories.
+\end{theorem}
+
+\subsection{A compact Ward identity for the curl}
+Use the local tensor of \cite{H},
+\[
+ K_{\alpha\beta\gamma}
+ =\partial_\alpha T_{\beta\gamma}-\partial_\beta T_{\alpha\gamma}
+ -\tfrac13(\eta_{\beta\gamma}\partial_\alpha-
+              \eta_{\alpha\gamma}\partial_\beta)T^\mu{}_\mu .
+\]
+Use Euclidean components when writing Schwinger functions.
+Every $K(h)\Omega$, with $h$ a compact smooth spacetime smear of
+any component, has spectrum at invariant masses at least $M$. Conservation
+leaves a scalar and a traceless spin-two part at timelike momentum.
+The scalar amplitude $p_\mu p_\nu-p^2\eta_{\mu\nu}$ is annihilated
+by the displayed differential combination. On the punctured null
+cone positivity and conservation leave only the longitudinal
+amplitude $p_\mu p_\nu$. In fact null rotations on the range of the
+positive matrix density are unipotent and similar to unitaries, hence
+trivial. Their fixed conserved symmetric tensors are multiples of
+$p\otimes p$ (\cite[Lemmas 1--2]{H}). This amplitude also vanishes under $K$,
+as does any vacuum term.
+In particular $v\cdot P\ge M$ on this support for every future
+timelike unit vector $v$.
+
+Off the two words, abbreviate the Euclidean insertion
+$f_{T_{\mu\nu},s}$ by $T_{\mu\nu}(y)$ and similarly for $K$.
+Set $S_{\mu\nu}=T_{\mu\nu}-\delta_{\mu\nu}\operatorname{tr}(T)/3$.
+Then $T=S-\delta\operatorname{tr}(S)$ and conservation gives
+$\partial_\nu S_{\nu\rho}=\partial_\rho\operatorname{tr}(S)$.
+With repeated indices summed put
+\[
+ U_{\mu\nu}=\delta_{\mu0}y^\rho S_{\nu\rho}
+             -\delta_{\nu0}y^\rho S_{\mu\rho}.
+\]
+Direct differentiation yields
+\[
+ \partial_\nu U_{\mu\nu}=-(1+y\cdot\partial)T_{\mu0}
+                      +y^\rho K_{\rho0\mu}.
+\]
+Integrate against $\partial_\mu\chi$. The left side vanishes by
+antisymmetry. Integration by parts in four dimensions gives
+\[
+ \int(\partial_\mu\chi)(y\cdot\partial)T_{\mu0}
+ =-3\int(\partial_\mu\chi)T_{\mu0}
+   -\int\partial_\mu(y\cdot\partial\chi)T_{\mu0}.
+\]
+The last integral vanishes by conservation. All differentiated cutoffs
+are supported away from the words, so no contact terms enter. Thus
+\begin{equation}\label{eq:compact}
+ Q_F(s)=-\frac{\kappa}{2}\int
+      (\partial_\mu\chi)(y)y^\rho f_{K_{\rho0\mu},s}(y)\,d^4y .
+\end{equation}
+
+\subsection{Reflection and the spectral representation}
+Fix a nonnegative smooth $\zeta$ of integral one supported in $(-1,1)$,
+and put $f_{i,s}(\bx)=\int\zeta(u)f_{K_{i00},s}(u,\bx)\,du$.
+For sufficiently large $s$ we claim
+\begin{equation}\label{eq:moment}
+ Q_F(s)=-\frac{\kappa}{2}\sum_{i=1}^3
+              \int x_i f_{i,s}(\bx)\,d^3\bx,\qquad
+ |f_{i,s}(\bx)|\le C_F e^{-M\|\bx\|_\infty}
+ \quad(\|\bx\|_\infty>R_F).
+\end{equation}
+For the first identity choose $\chi=\theta(y_0)\prod_{a=0}^3
+\rho(y_a/R)$ where $\theta(t)=\int_{-\infty}^t\zeta(u)\,du$ and
+$\rho$ is smooth, one on $[-1,1]$ and zero off $[-2,2]$.
+At fixed $s$, on each face $|y_a|\ge R$ the two words lie in a
+fixed strip in that coordinate. Use that coordinate as Euclidean
+time, with its sign chosen toward the insertion. Across a separating
+plane the pair of words has finite norm. The insertion, after one
+unit of heat damping, has finite norm by temperedness and spectral
+support at energy at least $M$. Tangential translations are unitary.
+The semigroup estimate therefore bounds each such insertion by
+$C_{F,s} e^{-MR}$ on that face. Terms differentiating a $\rho$
+in \eqref{eq:compact} cost $O_{F,s}(R^4 e^{-MR})$ in total.
+The $\theta'$ term has $K_{000}=0$. Taking $R\to\infty$ gives
+the asserted moment. This calculation replaces the use of the
+long-distance tail of the undifferentiated stress tensor in \cite{H}.
+
+For the uniform spatial tail, use the spatial coordinate of largest
+absolute value as time, as in \cite[Lemmas 4 and 6]{H}.
+The plane separating the words from the insertion can be fixed
+just outside a spatial box containing both words at all $s$.
+Let $\Theta_j$ denote reflection across that plane, with conjugation of
+coefficients and a sign per normal tensor index. The squared norm
+of the pair on the word side is the Schwinger function of the two
+words and their mirrors. In the original time direction this is
+$\langle\psi_B,e^{-sH}\psi_B\rangle\le\|\psi_B\|^2$, with
+$B$ the product of $F^c$ and $\Theta_j F^c$. Indeed $\Theta_j$
+commutes with original time reflection and translation.
+The rotated configurations and $B$ have compact, noncoincident
+supports on their respective open half spaces. To pass from ordered
+words to these configurations, partition into time orderings and
+approximate in $L^1$ away from the equal-time sets of measure zero.
+The reflected norm kernels are bounded on each compact separated
+support. This proves norm convergence, including for the reflected
+products, with vacuum subtractions expanded by linearity.
+The same damped insertion estimate now gives the uniform bound.
+
+Let $\sig$ denote the closed joint spectrum on $\Omega^\perp$.
+
+With $a_s=s/2-2$ there is a fixed tempered distribution $w_i$
+on two four-momenta, supported in $\sig\times\sig$, such that
+\begin{equation}\label{eq:lap}
+ f_{i,s}(\bx)=\left\langle w_i,\,
+ \chi_0(p_L,p_R)e^{-a_s(p_L^0+p_R^0)}
+ e^{i(\bp_R-\bp_L)\cdot\bx}\right\rangle .
+\end{equation}
+Here $\chi_0$ equals one near the support, has bounded derivatives,
+and is confined to a bounded neighborhood of the forward cones.
+The sign of the spatial phase is immaterial to the estimates.
+The variables are the adjacent spectral momenta in the Wightman
+function with insertion $K$. The two centered words insert the
+complement of the vacuum projection on both sides. The two
+remaining gaps after subtracting $a_s$ have lengths at least one,
+and all internal gaps are bounded away from zero on the test
+supports. Thus the passage to $w_i$ consists of smooth damping,
+integration against fixed tests and elimination of the internal
+momenta as in \cite[(I2)]{H}. Any open exclusion in the two adjacent variables,
+uniform in the internal variables, survives these operations. Indeed,
+a compact test in the excluded set gives zero first with internal
+momentum cutoffs and then by Schwartz convergence without them.
+
+\section{Causal Fourier completion}
+
+Use $q\cdot x=q^0x^0-\bq\cdot\bx$ on $\R^{1+\ell}$, $\ell\ge2$, and the
+Fourier kernel $e^{-iq\cdot x}$. Put $e_0=(1,\mathbf 0)$ and
+$V_+^\circ=\{q:q^0>|\bq|\}$. All vector lengths on the spatial space
+are Euclidean.
+Write $m(p)=\sqrt{p^2}$ on $\Cone$. The following special case
+of the geometry of Jost--Lehmann--Dyson completion suffices. See
+Bros, Messiah and Stora \cite[Sec.~IV]{BMS} and
+Armbr\"uster \cite[Theorem 4.11]{A}. We give a direct proof
+to handle the distributional boundary values and the fixed
+thickening of the causal cone explicitly.
+
+\begin{theorem}\label{th:gap}
+Let $C$ be continuous, polynomially bounded, with support in
+$|\bx|\le |x^0|+r_0$ for some $r_0<\infty$. Take $b=a v$ with
+$v$ future timelike unit and $0<a<M$. Suppose that
+\[
+ \widehat C=0\quad\text{on }G=\{k:v\cdot k<M,\ b-k\notin\Cone\}.
+\]
+If $R=b-q\in V_+^\circ$ and $a+m(R)<M$, then $\widehat C$
+vanishes near $q$. The neighborhood can be chosen solely from
+$b,q,M$.
+\end{theorem}
+\subsection{Gluing continuous boundary values}
+
+Write $\TT_\pm=\R^{1+\ell}\pm i V_+^\circ$.
+We include a proof of the special case of edge-of-the-wedge continuation
+that we use.
+
+\begin{lemma}\label{lem:glue}
+Let $F_\pm$ be holomorphic in $\TT_\pm$, continuous up to the real edge,
+and bounded on compact parts of the tubes together with that edge.
+Suppose the boundary values coincide on an open real set $U$.
+There is one holomorphic function on the two tubes together with a
+complex neighborhood of $U$, restricting to $F_\pm$ in their tubes.
+\end{lemma}
+\begin{proof}
+Fix $p\in U$. Choose a basis $v_1,\ldots,v_D$ of future timelike
+vectors, where $D=1+\ell$. For instance take $e_0$ and $e_0+e_j/2$ for the
+spatial basis vectors $e_j$. For $s>0$ small the real box
+$p+s\sum u_jv_j$, $|u_j|<2$, lies in $U$. Write $f(u)$ for the common
+boundary value in these coordinates.
+
+With the other $u_j$ real in $[-1,1]$, each variable separately extends
+holomorphically to $|\operatorname{Re}u_j|<3/2$,
+$|\im u_j|<1/2$. Indeed its open upper and lower parts lie in the two
+tubes, and continuity glues them by the one-variable Morera theorem.
+On smaller closed rectangles containing $[-1,1]$ in their interiors the
+bounds are uniform in the other real variables.
+
+Consider the continuous periodic function
+$g(\theta)=f(\cos\theta_1,\ldots,\cos\theta_D)$. Each angle separately
+extends to a strip $|\im\theta_j|\le\delta$ with one bound, for some
+$\delta>0$. For its joint Fourier coefficient $c_k$, choose an index
+with $|k_j|=\max_i |k_i|$. Moving only that contour by
+$-i\delta\operatorname{sgn}(k_j)$ gives
+\[
+ |c_k|\le C_0 e^{-\delta\max_j|k_j|}.
+\]
+The Fourier series converges normally for
+$\max_j|\im\theta_j|<\delta/(2D)$ and agrees on real angles with $g$
+by uniqueness of Fourier coefficients. Local holomorphic inversion of
+cosine near $\pi/2$ gives a joint holomorphic extension near $u=0$.
+
+On a sufficiently small complex ball around $p$, this extension agrees
+with $F_\pm$ in the two tube intersections. To see this, restrict to
+lines $x+z e_0$ with real $x$ close to $p$, and use the same
+one-variable gluing and uniqueness. This gives agreement for $x+i t e_0$
+with $t$ fixed small of either sign and $x$ in a real open ball.
+Uniqueness on a translated totally real open set, followed by the identity
+theorem on each convex intersection, proves the assertion. Balls
+centered at real points have a real open overlap whenever they overlap.
+Thus the local extensions agree on overlaps and glue as claimed.
+\end{proof}
+
+\subsection{A family of polynomial discs}
+
+Write $\mathcal R(A,B)=\{k:k^0+|\vec k|>A,\ k^0<B\}$.
+\begin{lemma}\label{lem:discs}
+If $0\le A<B/2$, there is $b\in(2A,B)$ and a polynomial map
+$W\colon\C\to\C^{1+\ell}$ with $W(0)=0$, taking values in the first two coordinates, such that
+\begin{equation}\label{eq:boundary}
+ (1-t)b e_0+tW(z)\ \in\ \TT_+\cup\TT_-\cup\mathcal R(A,B)
+ \qquad(|z|=1,\ 0\le t\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose any $b\in(2A,B)$. For a nonnegative integer $n$ put
+$h(x)=(3x-x^3)/2$. Define real-coefficient polynomials $P,Q$ with zero
+constant terms by prescribing on $z=e^{i\theta}$ the imaginary parts
+\begin{align*}
+ \im P(z)&=-\cos^{2n}\theta\,\sin(2\theta),\\
+ \im Q(z)&= \cos^{2n}\theta\,\sin(2\theta)\,h(\cos\theta).
+\end{align*}
+Both right sides are finite sine series. Replace each $\sin(j\theta)$,
+$j\ge1$, by $z^j$ with its real coefficient. The parity under
+$\theta\mapsto\theta+\pi$ makes $P$ even and $Q$ odd. In particular
+$Q(i)$ is purely imaginary, and its displayed imaginary part vanishes.
+Hence $Q(\pm i)=0$.
+
+Away from $z=\pm1,\pm i$ we have $\im P(z)\ne0$ and
+$|h(\cos\theta)|<1$, so $(P(z),Q(z),0,\ldots,0)$ lies in one of the
+two tubes. We compute its four real crossing points. The identity
+\[
+ L(1)=\frac1\pi\int_0^\pi
+    \im L(e^{i\theta})\cot(\theta/2)\,d\theta
+\]
+holds for every real-coefficient polynomial $L$ with zero constant term.
+For $L(z)=z^j$ it follows by integrating
+\[
+ \sin(j\theta)\cot(\theta/2)=1+\cos(j\theta)
+ +2\sum_{k=1}^{j-1}\cos(k\theta).
+\]
+Apply it to $P(z),Q(z)$ and $P(iz)$, the last of which has real
+coefficients by evenness. With
+$I_n=\int_0^\pi\cos^{2n}\theta\sin^2\theta\,d\theta$ this gives
+\begin{align*}
+ P(1)&=-\frac2\pi\int_0^\pi\cos^{2n+2}\theta\,d\theta<0,\\
+ Q(1)&=\frac2\pi\int_0^\pi
+            \cos^{2n+1}\theta\,h(\cos\theta)\,d\theta>0,\\
+ P(i)&=\frac2\pi\int_0^\pi \sin^{2n}\theta\cos^2\theta\,d\theta
+       =\frac2\pi I_n>0 .
+\end{align*}
+The terms odd in $\cos\theta$ integrated to zero. Since
+$h(x)-x=x(1-x^2)/2$, the sum $Q(1)+P(1)$ equals $I_{n+1}/\pi$.
+Integrating the derivative of
+$\sin^3\theta\cos^{2n+1}\theta$ yields
+$(2n+4)I_{n+1}=(2n+1)I_n$. Consequently
+\begin{equation}\label{eq:ratio}
+ \frac{Q(1)+P(1)}{P(i)}
+   =\frac{2n+1}{4n+8}\ \longrightarrow\ \frac12 .
+\end{equation}
+Take $n$ large enough that $b$ times this ratio exceeds $A$.
+Set $W=(b/P(i))(P,Q,0,\ldots,0)$. At $z=\pm i$ the boundary
+in \eref{eq:boundary} equals $b e_0$. At $z=\pm1$, its time coordinate
+is at most $b<B$, while its time coordinate plus the spatial length is
+\[
+ (1-t)b+t b\frac{Q(1)+P(1)}{P(i)}>A .
+\]
+At $t=0$ the whole boundary equals $b e_0$. All other points for $t>0$
+lie in the tubes, proving \eref{eq:boundary}.
+\end{proof}
+
+\subsection{Choice of frame and continuation}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Define the unit timelike bisector
+\[
+ w=\frac{v+R/m(R)}{\sqrt{2(1+v\cdot R/m(R))}} .
+\]
+Choose a unit spacelike $n$ orthogonal to both $v$ and $R$.
+This is possible since $\ell\ge2$. Set
+\[
+ A=w\cdot R,\qquad B=\frac{M-v\cdot q}{v\cdot w}.
+\]
+We have $2(v\cdot w)(w\cdot R)=v\cdot R+m(R)$ whereas
+$M-v\cdot q=M-a+v\cdot R$. Hence $2A<B$.
+Use Lemma~\ref{lem:discs}, denoting its scalar $b$ by $\beta$
+to distinguish it from the vector $b=a v$. Map its first two
+axes to $w,n$ by a time-orientation-preserving Lorentz transformation
+and denote the transformed polynomial by $W_*$. Translate by $q$.
+Each boundary point $q+(1-t)\beta w+tW_*(z)$ either lies in a tube
+or has real form $k=q+\tau w+\sigma n$ with
+$\tau<B$ and $\tau+|\sigma|>A$. In the latter case
+\[
+ v\cdot k<M,\qquad
+ w\cdot(b-k)=A-\tau<|\sigma|=|n\cdot(b-k)| .
+\]
+The second inequality excludes $b-k\in\Cone$. Thus all real crossings
+lie in $G$, including those of the full homotopy.
+
+The real crossings form a compact subset of $G$. Choose an open
+neighborhood $U$ of them and an $\epsilon>0$ such that
+$U+B_\epsilon(0)\subset G$ in the Euclidean norm. For any
+$\rho\in C_c^\infty(B_\epsilon(0))$ set
+\[
+ C_\rho(x)=C(x)\int e^{-ik\cdot x}\rho(k)\,dk .
+\]
+It is integrable with all polynomial weights and retains the same
+support bound. Its Fourier transform
+$\langle\widehat C,\rho(\,\cdot-p)\rangle$ at $p$ vanishes on $U$.
+
+Use a continuous function $\chi$ of time, zero below $-1$ and one above
+$1$, to split $C_\rho$ as the difference of $\chi C_\rho$ and
+$-(1-\chi)C_\rho$. Their Fourier--Laplace transforms converge in
+$\TT_-$ and $\TT_+$, respectively. Indeed the first support is in a
+translate of the closed future cone, and the second in a translate of
+the closed past cone. The modulus of the exponential there is bounded
+by $\exp(c|\im z|)$ for complex Fourier variable $z$ with the indicated
+signs. Integrability with
+polynomial weights gives holomorphy in the open tubes and continuity
+to the real edge. The two boundary values agree on $U$.
+Lemma~\ref{lem:glue} gives one holomorphic $F$ on an open domain
+containing the tubes and this real set.
+
+Put $q_t=q+(1-t)\beta w$. The union of the disc boundaries
+$q_t+tW_*(z)$, $0\le t\le1$, $|z|=1$, is compact inside the domain.
+For every sufficiently small nonzero real $\eta$ the integral
+\[
+ J_\eta(t)=\frac1{2\pi i}\int_{|z|=1}
+    F(q_t+i\eta e_0+tW_*(z))\,\frac{dz}{z}
+\]
+is holomorphic in $t$ on some complex neighborhood of $[0,1]$.
+For $t$ close to zero the entire closed disc lies in the domain, so
+Cauchy's formula gives $J_\eta(t)=F(q_t+i\eta e_0)$.
+For every real $t\in[0,1]$ the center $q_t+i\eta e_0$ lies in one fixed
+tube. The right side therefore also extends holomorphically to a
+neighborhood of the interval, possibly depending on $\eta$.
+The identity theorem along the interval gives
+\[
+ F(q+i\eta e_0)=J_\eta(1).
+\]
+As $\eta\to0$ from either side the right side tends to the same contour
+integral, since the boundary at $t=1$ remains in a compact part of
+the domain. Thus the original continuous boundary values at $q$
+coincide, proving $\langle\widehat C,\rho(\,\cdot-q)\rangle=0$ for every such test.
+\end{proof}
+
+\section{The invariant support estimate and the gap}
+
+\begin{proposition}\label{prop:triangle}
+In a Wightman word with a local insertion $K$ whose vacuum vectors
+have invariant mass at least $M>0$, the two consecutive momenta on
+either side of the insertion satisfy, on the distributional support,
+\begin{equation}\label{eq:triangle}
+             m(p_L)+m(p_R)\ge M .
+\end{equation}
+Here $K$ may be any Hermitian local component with this property.
+The estimate also holds for $w_i$ in \eqref{eq:lap}.
+\end{proposition}
+\begin{proof}
+Fix a candidate pair $l,r\in\Cone$ violating \eqref{eq:triangle}.
+Write $q=l-r$. Take $\delta>0$ small enough that
+\[
+ b=l+\delta e_0,\quad R=b-q=r+\delta e_0,\qquad
+ a=m(b),\quad a+m(R)<M.
+\]
+Such a choice exists by continuity, including for null or zero
+momenta. Both shifted vectors lie in $V_+^\circ$. Set $v=b/a$.
+Let $D$ be the intersection of $\Cone$ with a small closed ball
+about $l$ contained in $b-V_+^\circ$. It is compact.
+For a real compact smooth test $h$ let $K_x=K(h(\,\cdot-x))$.
+For any $\psi\in E_P(D)\cH$ and any Minkowski word $X$ of compactly
+smeared fields consider the commutator
+\[
+ C(x)=\langle\psi,[K_x,X]\Omega\rangle .
+\]
+Locality puts its support in $|\bx|\le|x^0|+r_X$ for a finite
+$r_X$ depending on the smears. Norm continuity of both ordered vectors
+follows by expanding squared differences into mixed translated
+Wightman pairings. Their squared norms likewise give polynomial bounds.
+
+The term with $XK_x\Omega$ has Fourier support in $\{k:v\cdot k\ge M\}$.
+First take a word bra and move $X^*$ to it. Then approximate an
+arbitrary bra in norm using the polynomial bounds. For the other
+term write
+\[
+ \langle U(-x)\psi,K_0 U(-x) X\Omega\rangle .
+\]
+The second vector has weak Fourier support in $-\Cone$ for the same
+reason, now moving $K_0^*$ to a word bra. Approximate the first vector
+by sums $\sum_\ell e^{-ip_\ell\cdot x} E_P(Y_\ell)\psi$ for finite
+partitions of $D$ of mesh tending to zero and $p_\ell\in Y_\ell$.
+They have norm at most $\|\psi\|$ and converge pointwise in norm.
+The second vector is polynomially bounded, so passage to the limit
+holds in tempered distributions. Antilinearity of the bra gives
+support in $D-\Cone\subset b-\Cone$. This argument never applies
+an unbounded field to the spectrally cut vector.
+Thus $\widehat C$ vanishes on the open set $G$ of
+Theorem~\ref{th:gap}. That theorem gives a neighborhood of $q$
+independent of $\psi,X$. As $v\cdot q=a-v\cdot R<M$, we can shrink
+the neighborhood so the term with $XK_x\Omega$ vanishes there too.
+It follows that the Fourier transform of
+$\langle\psi,K_x X\Omega\rangle$ vanishes there. Choose $h$ as a
+sufficiently narrow compact real approximate identity so its multiplier
+does not vanish near this transfer.
+
+First consider an uncentered Wightman word with $K$ between arbitrary
+left and right lists. Translate the whole left list by $z$ and the
+insertion by $x$, leaving the right list fixed. After smearing the
+lists independently this is
+\[
+        \langle U(z)Y\Omega,K_x X\Omega\rangle .
+\]
+The two translations have characters
+$e^{-ip_L\cdot z}e^{i(p_L-p_R)\cdot x}$, by insertion of the
+translation operators at the two cuts. A smooth compact multiplier
+$\alpha$ supported in the interior of the chosen ball about $l$
+selects a bra in $E_P(D)\cH$ (use the conjugate multiplier on the
+vector). We therefore obtain zero against any additional multiplier
+$\beta$ supported near $q$ as above.
+
+For precision, let $D_W$ be the reduced momentum distribution for a
+list of $N$ fields with the insertion in position $j$. Use characters
+$e^{-ik_i\cdot x_i}$ with $k_i=p_i-p_{i-1}$ and $p_0=p_N=0$.
+Then $p_{j-1}=p_L$, $p_j=p_R$, and $k_j=p_R-p_L$.
+The preceding argument gives
+\[
+ D_W\left[\alpha(p_L)\beta(p_L-p_R)\widehat h(k_j)
+                    \prod_{i\ne j}\widehat g_i(k_i)\right]=0
+\]
+for arbitrary compact smooth position tests $g_i$ of the remaining
+fields, with the bra tests conjugated as appropriate. The variables
+$(k_i)_{i\ne j}$ determine $k_j$ by momentum conservation and all
+$p_i$ by summation, so they are independent coordinates.
+Fourier transforms of such tests and their tensor products are
+dense in Schwartz space. Thus the three fixed multipliers annihilate
+$D_W$. Taking $\alpha,\beta$ equal to one locally and dividing by
+$\widehat h$ there excludes an open neighborhood of $(l,r)$
+uniformly in all internal momenta.
+
+Centering expands algebraically into lower-point functions. A vacuum
+at one cut sets its momentum to zero and puts the other in the
+spectrum of $K\Omega$ or its adjoint, of mass at least $M$.
+The double vacuum term vanishes. Thus no forbidden pair is introduced.
+Wick rotation of components is linear, and the support preservation
+explained after \eqref{eq:lap} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On $\supp w_i$ we now have $p_L^0+p_R^0\ge M$. Fix $0<\epsilon<M/2$.
+Multiply the test in \eqref{eq:lap} by a smooth cutoff in the sum of
+energies, one above $M-\epsilon/2$ and zero below $M-\epsilon$.
+This leaves the pairing unchanged. On the remaining cone neighborhood
+$|p_L|_{\rm E}+|p_R|_{\rm E}\le C(1+p_L^0+p_R^0)$.
+Reserve one unit of $a_s$ to absorb any polynomial momentum weights.
+Each derivative of the exponentials costs at most a constant times
+$1+s+|\bx|$. Temperedness thus gives, for large $s$,
+\[
+ |f_{i,s}(\bx)|\le C_{F,\epsilon}(1+s+|\bx|)^{N_F}
+             e^{-(s/2-3)(M-\epsilon)} .
+\]
+Split the moment in \eqref{eq:moment} at $\|\bx\|_\infty=s$.
+The interior costs a factor $O(s^4)$ times the supremum of the last
+bound there. The exterior costs $O_F((1+s)^3 e^{-Ms})$ by the
+uniform spatial estimate. Absorbing polynomial factors gives
+\[
+ 0\le Q_F(s)=\int_{(0,\infty)}E e^{-sE}\,d\mu_F(E)
+       \le C'_{F,\epsilon} e^{-s(M/2-\epsilon)} ,
+\]
+where $\mu_F$ is the positive spectral measure of $\psi_F^c$.
+Any positive mass in a compact subinterval of $(0,M/2)$ contradicts
+this bound for $\epsilon$ sufficiently small. Countable exhaustion
+and totality of centered words in $\Omega^\perp$ exclude that entire
+interval, including possible continuous spectrum tending to zero.
+
+For optimality take a free real scalar of mass $\mu>0$ with its
+canonical normal-ordered stress tensor, as in the check in \cite{H}.
+It obeys \eqref{eq:ward} by integrating the translation Ward identity
+around the positive word. Equivalently, Wick contraction and the
+Euclidean Klein--Gordon Green function give the sum of translations of
+the enclosed insertions, with derivatives of the cutoff zero there.
+The quadratic tensor creates two particles from the vacuum.
+At opposite momenta $\pm\mathbf k$ the traceless spatial amplitude is
+proportional to $k_i k_j-\delta_{ij}|\mathbf k|^2/3$, nonzero for
+$\mathbf k\ne0$. Therefore the spin-two edge is $2\mu$ whereas
+$\inf\spec(H|_{\Omega^\perp})=\mu$.
+\end{proof}
+
+\paragraph{Application to PC-141.}
+The implication holds in any single vacuum theory satisfying the stated
+hypotheses. It does not construct a Yang--Mills vacuum, identify its
+fields or show $M>0$. A positive threshold for one chosen trace scalar
+alone is a different input. In particular this argument does not
+complete YM-E2 or YM-E5.
+
+\begin{thebibliography}{9}
+\bibitem[H]{H} J. Hollenbeck,
+\href{https://github.com/JHollenb/physics-commons-results/blob/1ea97df7f0575841cb8b8a5344927349856627cc/PC-141/continuum-criterion.md}{\emph{A spin-two edge in the stress tensor forces a mass gap}},
+commit \texttt{1ea97df}, Physics Commons
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/693}{\#693}
+(2026). We use the hypotheses, the separated-point reconstruction
+and Lemmas 1, 2, 4 and 6. The target is Conjecture 3.
+\bibitem[R]{R} Physics Commons,
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2714}{review \#2714 of \#693}
+(2026), especially the tensor reflection and Fourier conventions.
+\bibitem[BMS]{BMS} J. Bros, A. Messiah and R. Stora,
+\emph{A problem of analytic completion related to the Jost--Lehmann--Dyson
+formula}, J. Math. Phys. \textbf{2} (1961), 639--651,
+\href{https://doi.org/10.1063/1.1703750}{doi:10.1063/1.1703750}, Theorem IV.
+\bibitem[A]{A} U. Armbr\"uster,
+\href{https://arxiv.org/abs/2309.06346}{\emph{Construction of envelopes of holomorphy and QFT}},
+arXiv:2309.06346 (2023), Theorem 4.11.
+\bibitem[PC]{PC} OpenRSI Foundation and Physics Commons contributors,
+\href{https://openrsi.foundation/openrsi-physics/commons/p/PC-000141/}{Physics Commons PC-141},
+\emph{Yang--Mills existence and mass gap} (2026).
+\end{thebibliography}
+\end{document}
